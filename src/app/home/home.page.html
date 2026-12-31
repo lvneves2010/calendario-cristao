@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Calendário Cristão</ion-title>
+    <ion-buttons slot="end" *ngIf="precisaOpcoesPrivacidade$ | async">
+      <ion-button (click)="abrirOpcoesPrivacidade()" aria-label="Privacidade dos anúncios">
+        <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <div class="seletor">
+      <ion-button fill="clear" (click)="mudarAno(ano - 1)" [disabled]="ano <= anoMinimo" aria-label="Ano anterior">
+        <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+      </ion-button>
+      <input #campo type="number" inputmode="numeric" aria-label="Ano" [min]="anoMinimo" [max]="anoMaximo"
+        [value]="ano" (focus)="campo.select()" (change)="digitarAno(campo)" (keyup.enter)="campo.blur()" />
+      <ion-button fill="clear" (click)="mudarAno(ano + 1)" [disabled]="ano >= anoMaximo" aria-label="Próximo ano">
+        <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <button type="button" class="proxima" (click)="irParaProxima()">
+    <span class="rotulo">Próxima celebração · {{ quantoFalta(proxima) }}</span>
+    <strong>{{ proxima.nome }}</strong>
+    <span>{{ proxima.data | date: "EEEE, d 'de' MMMM 'de' y" : 'UTC' }}</span>
+  </button>
+
+  <ion-list>
+    <ion-item *ngFor="let c of celebracoes" [class.passou]="passou(c)" [class.destaque]="ehProxima(c)"
+      [class.pascoa]="c.diasDaPascoa === 0">
+      <div class="data" slot="start">
+        <span class="dia">{{ c.data | date: 'dd' : 'UTC' }}</span>
+        <span class="mes">{{ c.data | date: 'MMM' : 'UTC' }}</span>
+      </div>
+      <ion-label class="ion-text-wrap">
+        <h2>{{ c.nome }}</h2>
+        <h3>{{ c.data | date: 'EEEE' : 'UTC' }}</h3>
+        <p>{{ c.descricao }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <app-rodape-empresa compacto></app-rodape-empresa>
+</ion-footer>

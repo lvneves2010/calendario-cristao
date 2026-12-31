@@ -1,0 +1,79 @@
+.seletor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  input {
+    width: 5.5em;
+    border: 0;
+    border-bottom: 2px solid var(--ion-color-primary);
+    background: transparent;
+    color: inherit;
+    font: 700 24px var(--ion-font-family, sans-serif);
+    text-align: center;
+    appearance: textfield;
+  }
+
+  input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+}
+
+.proxima {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: calc(100% - 24px);
+  margin: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  text-align: left;
+  font-size: 14px;
+
+  strong {
+    font-size: 20px;
+  }
+
+  .rotulo {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+}
+
+.data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+  margin-inline-end: 16px;
+
+  .dia {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .mes {
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+}
+
+h3::first-letter {
+  text-transform: uppercase;
+}
+
+.passou {
+  opacity: 0.5;
+}
+
+.pascoa {
+  --background: rgba(212, 160, 23, 0.16);
+}
+
+.destaque {
+  border-inline-start: 4px solid var(--ion-color-primary);
+}
